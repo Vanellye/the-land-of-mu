@@ -12,6 +12,8 @@ public final class MuAudioLibrary {
 
     public init() {}
 
+    public var isPlaying: Bool { player?.isPlaying ?? false }
+
     public func tracks(in directory: URL) throws -> [URL] {
         let urls = try FileManager.default.contentsOfDirectory(
             at: directory,
@@ -31,5 +33,19 @@ public final class MuAudioLibrary {
         next.play()
         player = next
         currentTrackURL = url
+    }
+
+    public func pause() {
+        player?.pause()
+    }
+
+    public func resume() {
+        player?.play()
+    }
+
+    public func stop() {
+        player?.stop()
+        player = nil
+        currentTrackURL = nil
     }
 }
