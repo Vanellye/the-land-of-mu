@@ -6,6 +6,7 @@ public enum MuAudioError: Error {
 }
 
 public final class MuAudioLibrary {
+    public static let supportedExtensions: Set<String> = ["wav", "m4a", "mp3", "aiff"]
     private var player: AVAudioPlayer?
     public private(set) var currentTrackURL: URL?
 
@@ -17,12 +18,12 @@ public final class MuAudioLibrary {
             includingPropertiesForKeys: [.isRegularFileKey],
             options: [.skipsHiddenFiles]
         )
-        return urls.filter { ["wav", "m4a", "mp3", "aiff"].contains($0.pathExtension.lowercased()) }
+        return urls.filter { Self.supportedExtensions.contains($0.pathExtension.lowercased()) }
             .sorted { $0.lastPathComponent.localizedStandardCompare($1.lastPathComponent) == .orderedAscending }
     }
 
     public func play(_ url: URL) throws {
-        guard ["wav", "m4a", "mp3", "aiff"].contains(url.pathExtension.lowercased()) else {
+        guard Self.supportedExtensions.contains(url.pathExtension.lowercased()) else {
             throw MuAudioError.unsupportedFile
         }
         let next = try AVAudioPlayer(contentsOf: url)
