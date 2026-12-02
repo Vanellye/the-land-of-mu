@@ -1,0 +1,38 @@
+name: MŬ iOS app simulator build
+on:
+  push:
+    branches: [feature/ios-testflight-admin-mu]
+    paths:
+      - 'ios/**'
+      - '.github/workflows/ios-app-build.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'ios/**'
+      - '.github/workflows/ios-app-build.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  simulator-build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate MŬ Xcode project
+        run: xcodegen generate --spec ios/Project.yml
+      - name: Build MŬ for iOS Simulator
+        run: |
+          set -o pipefail
+          xcodebuild -project ios/TheLandOfMu.xcodeproj \
+            -scheme TheLandOfMu \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build
+      - name: Record Xcode version
+        if: always()
+        run: xcodebuild -version
