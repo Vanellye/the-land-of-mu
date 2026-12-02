@@ -64,8 +64,12 @@ struct MuPlayerView: View {
                 }
                 .overlay {
                     if tracks.isEmpty {
-                        ContentUnavailableView("No local tracks", systemImage: "music.note.list",
-                                               description: Text("Import an audio file to add it to this device's library."))
+                        VStack(spacing: 8) {
+                            Image(systemName: "music.note.list").font(.largeTitle)
+                            Text("No local tracks").font(.headline)
+                            Text("Import an audio file to add it to this device's library.")
+                                .font(.caption).foregroundStyle(.secondary)
+                        }
                     }
                 }
 
