@@ -1,0 +1,29 @@
+name: MŬ iOS audio-core validation
+on:
+  push:
+    branches: [feature/ios-testflight-admin-mu]
+    paths:
+      - 'ios/**'
+      - '.github/workflows/ios-audio-core.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'ios/**'
+      - '.github/workflows/ios-audio-core.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  swift-package:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Build audio core
+        run: swift build --package-path ios
+      - name: Run audio-core tests
+        run: swift test --package-path ios
+      - name: Record toolchain
+        if: always()
+        run: swift --version
