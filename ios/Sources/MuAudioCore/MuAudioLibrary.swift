@@ -6,7 +6,7 @@ public enum MuAudioError: Error {
 }
 
 public final class MuAudioLibrary {
-    private let player: AVAudioPlayer?
+    private var player: AVAudioPlayer?
     public private(set) var currentTrackURL: URL?
 
     public init() {}
@@ -28,7 +28,7 @@ public final class MuAudioLibrary {
         let next = try AVAudioPlayer(contentsOf: url)
         next.prepareToPlay()
         next.play()
+        player = next
         currentTrackURL = url
-        // AVAudioPlayer is retained by the owning player session in the app layer.
     }
 }
