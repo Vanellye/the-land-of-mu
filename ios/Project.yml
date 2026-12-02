@@ -1,0 +1,35 @@
+name: TheLandOfMu
+options:
+  bundleIdPrefix: com.vanellye
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+packages:
+  MuAudioCore:
+    path: .
+targets:
+  TheLandOfMu:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources/MuPlayerApp
+    dependencies:
+      - package: MuAudioCore
+        product: MuAudioCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.vanellye.landofmu.ios
+        PRODUCT_NAME: TheLandOfMu
+        INFOPLIST_KEY_CFBundleDisplayName: The Land of MŬ
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_VERSION: "5.9"
+schemes:
+  TheLandOfMu:
+    build:
+      targets:
+        TheLandOfMu: all
+    run:
+      config: Debug
+    archive:
+      config: Release
