@@ -6,7 +6,7 @@ let package = Package(
     platforms: [.iOS(.v16)],
     products: [.library(name: "MuAudioCore", targets: ["MuAudioCore"])],
     targets: [
-        .target(name: "MuAudioCore", path: "ios/Sources/MuAudioCore"),
-        .testTarget(name: "MuAudioCoreTests", dependencies: ["MuAudioCore"], path: "ios/Tests/MuAudioCoreTests")
+        .target(name: "MuAudioCore", path: "Sources/MuAudioCore"),
+        .testTarget(name: "MuAudioCoreTests", dependencies: ["MuAudioCore"], path: "Tests/MuAudioCoreTests")
     ]
 )
